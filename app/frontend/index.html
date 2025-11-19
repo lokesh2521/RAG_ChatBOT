@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RAG PROJECT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>RAG Chatbot</h2>
+    
+        <textarea placeholder="Ask your question here..."></textarea>
+        <button type="button">Submit</button>
+        <div class="response"></div>
+    </div>
+
+    <script>
+        document.querySelector("button").addEventListener("click", async () => {
+            const question = document.querySelector("textarea").value;
+
+            document.querySelector(".response").innerText = "Loading...";
+
+            const response = await fetch("http://127.0.0.1:8000/ask", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ question })
+            });
+
+            const data = await response.json();
+            document.querySelector(".response").innerText = data.answer;
+        });
+    </script>
+
+</body>
+</html>
